@@ -72,6 +72,7 @@ class CueFlowApp {
     // ========== 语音模式 ==========
 
     startVoiceMode() {
+        this._hideVoiceError();
         const envCheck = VoiceTracker.checkEnvironment();
         if (envCheck !== 'ok') {
             this._showVoiceError(envCheck === 'no-api' ? 'not-supported' : 'not-https');
@@ -93,8 +94,18 @@ class CueFlowApp {
                     indicator.classList.toggle('listening', voiceState === 'listening');
                     indicator.classList.toggle('paused', voiceState === 'paused');
                     indicator.classList.toggle('error', voiceState === 'error');
+                    const labels = {
+                        idle: '🎙 声音定位待机',
+                        listening: '🎙 正在定位',
+                        paused: '🎙 等你说话',
+                        error: '🎙 定位异常',
+                    };
+                    indicator.textContent = labels[voiceState] || '🎙 声音定位';
                 }
                 this._updateDebugPanel({ state: voiceState });
+            },
+            onError: (reason, detail) => {
+                this._showVoiceError(reason, detail);
             },
         });
 
@@ -213,17 +224,31 @@ class CueFlowApp {
 
     _showVoiceError(reason, detail = '') {
         const messages = {
-            'not-supported': '您的浏览器不支持语音识别。请使用 Chrome 或 Edge，或 Safari 15+。',
+            'not-supported': '您的浏览器不支持语音识别。请用 Chrome / Edge 打开；如果是在 Telegram/微信内置浏览器，请点右上角用系统浏览器打开。',
             'not-https': '语音识别需要 HTTPS 连接。请通过 https:// 或 localhost 访问。',
             'start-error': `语音识别启动失败：${detail}`,
             'not-allowed': '麦克风权限被拒绝。请在浏览器设置中允许麦克风访问。',
+            'service-not-allowed': '浏览器阻止了语音识别服务。请用 Chrome / Edge 打开，并允许麦克风权限。',
+            'audio-capture': '没有检测到可用麦克风。请检查麦克风权限或设备输入。',
+            'language-not-supported': '当前浏览器不支持中文语音识别。请用 Chrome / Edge 打开。',
+            'network': '语音识别网络服务暂时不可用。请检查网络，或稍后重试。',
+            'no-speech': '暂时没有识别到声音。请靠近麦克风说话，声音定位会继续监听。',
         };
         const banner = document.getElementById('voiceErrorBanner');
         if (!banner) return;
         banner.textContent = messages[reason] || `语音识别错误：${reason}`;
         banner.classList.add('visible');
         clearTimeout(this._bannerTimeout);
-        this._bannerTimeout = setTimeout(() => banner.classList.remove('visible'), 5000);
+        const sticky = ['not-supported', 'not-https', 'not-allowed', 'service-not-allowed', 'audio-capture', 'language-not-supported'].includes(reason);
+        if (!sticky) {
+            this._bannerTimeout = setTimeout(() => banner.classList.remove('visible'), 5000);
+        }
+    }
+
+    _hideVoiceError() {
+        const banner = document.getElementById('voiceErrorBanner');
+        if (banner) banner.classList.remove('visible');
+        clearTimeout(this._bannerTimeout);
     }
 }
 

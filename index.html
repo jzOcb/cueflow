@@ -11,6 +11,8 @@
     <link rel="stylesheet" href="css/controls.css">
 </head>
 <body>
+    <div class="voice-error-banner" id="voiceErrorBanner" role="alert"></div>
+
     <!-- 编辑模式 -->
     <div class="editor-mode active" id="editorMode">
         <h1 class="logo">CueFlow</h1>
@@ -36,7 +38,7 @@
 
         <div class="cta-group">
             <button class="start-btn" onclick="app.startPrompter()">▶ 开始提词</button>
-            <button class="start-btn voice-btn" onclick="app.startVoiceMode()">🎙 语音跟踪</button>
+            <button class="start-btn voice-btn" onclick="app.startVoiceMode()">🎙 声音定位</button>
         </div>
     </div>
 
@@ -52,8 +54,6 @@
         <div class="speed-indicator" id="speedIndicator">速度: 50</div>
 
         <div class="prompter-text" id="prompterText"></div>
-
-        <div class="voice-error-banner" id="voiceErrorBanner" role="alert"></div>
 
         <div class="voice-debug-panel" id="voiceDebugPanel" aria-hidden="true">
             <div class="voice-debug-row">

@@ -418,6 +418,7 @@ export class VoiceTracker {
      * @param {Object} [options] Configuration options.
      * @param {(paragraphIndex: number, confidence: number) => void} [options.onPositionUpdate] Called when matched paragraph advances.
      * @param {(state: VoiceTrackerState) => void} [options.onStateChange] Called when internal state changes.
+     * @param {(reason: string, detail?: string) => void} [options.onError] Called when recognition reports a user-visible error.
      * @param {string} [options.lang='zh-CN'] Recognition language.
      */
     constructor(options = {}) {
@@ -426,6 +427,9 @@ export class VoiceTracker {
             : () => {};
         this._onStateChange = typeof options.onStateChange === 'function'
             ? options.onStateChange
+            : () => {};
+        this._onError = typeof options.onError === 'function'
+            ? options.onError
             : () => {};
         this._lang = options.lang || 'zh-CN';
 
@@ -606,10 +610,14 @@ export class VoiceTracker {
 
             if (event && nonRestartableErrors.has(event.error)) {
                 this._setState('error');
+                this._onError(event.error, event.message || '');
                 return;
             }
 
             this._setState('error');
+            if (event && event.error) {
+                this._onError(event.error, event.message || '');
+            }
             this._attemptRestart();
         };
 

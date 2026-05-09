@@ -124,6 +124,8 @@ export class UIController {
         // 语音指示器
         if (this.el.voiceIndicator) {
             this.el.voiceIndicator.classList.toggle('active', voiceMode);
+            this.el.voiceIndicator.classList.remove('listening', 'paused', 'error');
+            this.el.voiceIndicator.textContent = voiceMode ? '🎙 请求麦克风…' : '🎙';
         }
 
         this.prompter.init(text);
