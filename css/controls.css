@@ -1,0 +1,18 @@
+.controls {
+  position: fixed; bottom: 0; left: 0; right: 0; padding: var(--space-md);
+  background: var(--color-glass); backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--color-glass-border);
+  display: flex; justify-content: center; gap: 20px; z-index: 100;
+  opacity: 1; transition: opacity var(--transition-normal);
+}
+.controls.hidden { opacity: 0; pointer-events: none; }
+.control-btn {
+  width: 56px; height: 56px; border-radius: var(--radius-full);
+  background: var(--color-glass); border: 1px solid var(--color-glass-border);
+  font-size: 24px; display: flex; align-items: center; justify-content: center;
+  transition: background var(--transition-fast);
+}
+.control-btn:active { background: rgba(255,255,255,0.15); }
+.control-btn.play-btn { width: 72px; height: 72px; background: var(--color-primary); border: none; }
+.control-btn.play-btn.paused { background: var(--color-accent); }

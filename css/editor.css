@@ -1,0 +1,47 @@
+.editor-mode { padding: var(--space-lg); max-width: 600px; margin: 0 auto; }
+.logo { text-align: center; font-size: 28px; font-weight: 700; letter-spacing: 2px; margin-top: var(--space-lg); }
+.tagline { text-align: center; font-size: 14px; color: var(--color-text-muted); margin-bottom: var(--space-lg); }
+.editor-mode textarea {
+  width: 100%; height: 50vh; padding: var(--space-md); font-size: 18px; line-height: 1.6;
+  border: 1px solid var(--color-border); border-radius: var(--radius-md);
+  background: var(--color-bg-elevated); color: var(--color-text); resize: none; font-family: inherit;
+  transition: border-color var(--transition-fast);
+}
+.editor-mode textarea:focus { outline: none; border-color: var(--color-border-focus); }
+.editor-mode textarea::placeholder { color: var(--color-text-dim); }
+.settings-row {
+  display: flex; gap: var(--space-sm); margin-top: var(--space-md); justify-content: center;
+}
+.setting-chip {
+  padding: 10px 16px; border-radius: var(--radius-lg); font-size: 14px;
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  transition: all var(--transition-fast);
+}
+.setting-chip.active, .setting-chip:hover { border-color: var(--color-primary); }
+.cta-group { display: flex; gap: var(--space-sm); margin-top: var(--space-lg); }
+.start-btn {
+  flex: 1; padding: 16px; border-radius: var(--radius-md); font-size: 18px; font-weight: 600;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  transition: opacity var(--transition-fast);
+}
+.start-btn:hover { opacity: 0.9; }
+.voice-btn { background: linear-gradient(135deg, #1a73e8, #0d47a1); }
+/* Countdown */
+.countdown-overlay {
+  display: none; position: fixed; inset: 0; z-index: 1000;
+  background: var(--color-bg); justify-content: center; align-items: center;
+}
+.countdown-overlay.active { display: flex; }
+.countdown-number {
+  font-size: 120px; font-weight: 200; color: var(--color-primary);
+  animation: breathe 0.8s ease-in-out;
+}
+@keyframes breathe {
+  0% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Active state visibility */
+.editor-mode { display: none; }
+.editor-mode.active { display: block; }

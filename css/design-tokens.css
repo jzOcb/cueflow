@@ -1,0 +1,30 @@
+:root {
+  --color-bg: #000;
+  --color-bg-elevated: #111;
+  --color-bg-green: #00ff00;
+  --color-surface: #1a1a1a;
+  --color-border: #2a2a2a;
+  --color-border-focus: #4CAF50;
+  --color-text: #fff;
+  --color-text-muted: #888;
+  --color-text-dim: #555;
+  --color-primary: #4CAF50;
+  --color-primary-dark: #2E7D32;
+  --color-accent: #FF9800;
+  --color-glass: rgba(255,255,255,0.08);
+  --color-glass-border: rgba(255,255,255,0.12);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 50%;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+  --highlight-bar: 4px;
+}

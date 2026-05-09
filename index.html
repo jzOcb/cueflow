@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CueFlow — 词流</title>
+    <link rel="stylesheet" href="css/design-tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/editor.css">
+    <link rel="stylesheet" href="css/prompter.css">
+    <link rel="stylesheet" href="css/controls.css">
+</head>
+<body>
+    <!-- 编辑模式 -->
+    <div class="editor-mode active" id="editorMode">
+        <h1 class="logo">CueFlow</h1>
+        <p class="tagline">词流 · 让词自然流出</p>
+
+        <textarea id="scriptText" placeholder="在这里粘贴你的台词...">大家好，欢迎来到我的频道！
+
+今天我要跟大家分享一个超级实用的技巧，学会了之后你的视频质量会提升一个档次。
+
+首先，我们来看一下为什么提词器这么重要。很多新手拍视频的时候，总是会忘词、卡壳，或者眼神飘忽不定。
+
+有了提词器之后，你只需要把台词提前写好，然后跟着屏幕上的文字自然地念出来就行了。
+
+关键是要保持眼神自然，不要让观众看出来你在看提词器。
+
+好了，现在你可以试试调整滚动速度，找到最适合你语速的节奏。记得点赞关注哦！</textarea>
+
+        <div class="settings-row">
+            <button class="setting-chip" id="fontCycle" onclick="app.cycleFontSize()">Aa <span id="fontSizeDisplay">48</span></button>
+            <button class="setting-chip active" id="speedPreset" onclick="app.cycleSpeed()">⚡ <span id="speedDisplay">中速</span></button>
+            <button class="setting-chip" id="mirrorToggle" onclick="app.toggleMirror()">🪞 关</button>
+        </div>
+
+        <div class="cta-group">
+            <button class="start-btn" onclick="app.startPrompter()">▶ 开始提词</button>
+            <button class="start-btn voice-btn" onclick="app.startVoiceMode()">🎙 语音跟踪</button>
+        </div>
+    </div>
+
+    <!-- 倒计时 -->
+    <div class="countdown-overlay" id="countdownOverlay">
+        <span class="countdown-number" id="countdownNumber">3</span>
+    </div>
+
+    <!-- 提词模式 -->
+    <div class="prompter-mode" id="prompterMode">
+        <div class="progress-bar" id="progressBar"></div>
+        <div class="voice-indicator" id="voiceIndicator">🎙</div>
+        <div class="speed-indicator" id="speedIndicator">速度: 50</div>
+
+        <div class="prompter-text" id="prompterText"></div>
+
+        <div class="voice-error-banner" id="voiceErrorBanner" role="alert"></div>
+
+        <div class="voice-debug-panel" id="voiceDebugPanel" aria-hidden="true">
+            <div class="voice-debug-row">
+                <span class="voice-debug-label">状态</span>
+                <span class="voice-debug-value" id="dbgState">idle</span>
+            </div>
+            <div class="voice-debug-row">
+                <span class="voice-debug-label">段落</span>
+                <span class="voice-debug-value" id="dbgParagraph">—</span>
+            </div>
+            <div class="voice-debug-row">
+                <span class="voice-debug-label">置信度</span>
+                <span class="voice-debug-value" id="dbgConfidence">—</span>
+            </div>
+            <div class="voice-debug-row">
+                <span class="voice-debug-label">已识别</span>
+                <span class="voice-debug-value voice-debug-transcript" id="dbgFinal">—</span>
+            </div>
+            <div class="voice-debug-row">
+                <span class="voice-debug-label">实时</span>
+                <span class="voice-debug-value voice-debug-transcript voice-debug-interim" id="dbgInterim">—</span>
+            </div>
+        </div>
+
+        <div class="controls" id="controls">
+            <button class="control-btn" onclick="app.adjustSpeed(-10)">🐢</button>
+            <button class="control-btn" onclick="app.restart()">⏮</button>
+            <button class="control-btn play-btn" id="playBtn" onclick="app.togglePlay()">⏸</button>
+            <button class="control-btn" onclick="app.adjustSpeed(10)">🐇</button>
+            <button class="control-btn" onclick="app.exitPrompter()">✕</button>
+        </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

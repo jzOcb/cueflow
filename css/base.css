@@ -1,0 +1,11 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+  overflow: hidden;
+}
+::-webkit-scrollbar { display: none; }
+button { cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; border: none; background: none; color: inherit; font-family: inherit; }
+button:active { transform: scale(0.96); }
